@@ -19,6 +19,6 @@ class Solution {
                 }
             }
         }
-        return new ArrayList(result);
+        return new ArrayList<>(result);
     }
 }
