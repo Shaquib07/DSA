@@ -1,7 +1,7 @@
 class Solution {
     public boolean isValid(String s) {
         Stack<Character> stack= new Stack<>();
-        boolean ans=true;
+        /*boolean ans=true;
         for(int i=0;i<s.length();i++){
             char ch= s.charAt(i);
             if(stack.isEmpty() && (ch==')' || ch=='}' || ch==']'))
@@ -19,6 +19,18 @@ class Solution {
         if(!stack.isEmpty())
             ans= false;
         
-        return ans;
+        return ans;*/
+
+        for( char ch : s.toCharArray()){
+            if(ch=='(')
+              stack.push(')');
+            else if(ch=='{')
+               stack.push('}');
+            else if(ch=='[')
+               stack.push(']');
+            else if(stack.isEmpty() || stack.pop()!=ch)
+               return false;
+        }
+        return stack.isEmpty();
     }
 }
