@@ -1,22 +1,21 @@
 class Solution {
-    private Boolean [] bool;
     public boolean wordBreak(String s, List<String> wordDict) {
-           bool= new Boolean[s.length()];
-        return solve(s,wordDict,0);
-    }
-    public boolean solve(String s,List<String> wordDict,int startIndex)
-    {
-        if(startIndex>=s.length())
-            return true;
-
-        if(bool[startIndex]!=null)
-            return bool[startIndex];    
-
-        for(int i=startIndex+1;i<=s.length();i++){
-            String word=s.substring(startIndex,i);
-            if(wordDict.contains(word) && solve(s,wordDict,i))
-               return bool[startIndex]=true;
-        }    
-        return bool[startIndex]=false;
+        Set<String> hashset= new HashSet<>();
+        int i, maxLen = 0, n=s.length();
+        for(String word : wordDict){
+            maxLen= Math.max(maxLen,word.length());
+            hashset.add(word);
+        }
+        boolean [] bool = new boolean[n+1];
+        bool[0]=true;
+        for(i=1;i<=n;i++){
+            for(int j=i-1;j>=Math.max(0,i-maxLen); j--){
+                if(bool[j] && hashset.contains(s.substring(j,i))){
+                    bool[i]=true;
+                    break;
+                }
+            }
+        }
+        return bool[n];
     }
 }
